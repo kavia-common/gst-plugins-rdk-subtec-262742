@@ -23,7 +23,7 @@
 # OF USING, MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.
 ##############################################################################
 AM_CFLAGS = $(GST_CFLAGS)
-AM_LDFLAGS = $(GST_LIBS) $(GSTBASE_LIBS) -lb_os
+AM_LDFLAGS = $(GST_LIBS) $(GSTBASE_LIBS)
 
 plugin_LTLIBRARIES = libsubtecsink.la
 

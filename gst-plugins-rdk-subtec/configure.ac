@@ -117,7 +117,6 @@ AS_IF([test "x$have_gst1" != "xyes"], [
 plugindir="\$(libdir)/gstreamer-$GST_MAJORMINOR"
 PKG_CHECK_MODULES([GLIB], [glib-2.0 >= 0.10.28])
 PKG_CHECK_MODULES([CURL], [libcurl >= 7.19.6])
-PKG_CHECK_MODULES([MPG123], [libmpg123 >= 1.19.0])
 AC_SUBST(PLUGIN_SRC)
 AC_SUBST(plugindir)
 AC_SUBST(GST_MAJORMINOR)
