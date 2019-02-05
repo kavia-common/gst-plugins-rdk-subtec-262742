@@ -1,0 +1,1 @@
+This component is subject to the RDK Management license.
