@@ -161,6 +161,13 @@ struct _GstSubTeCfilterClass
 bool subtecfilter_soc_init(GstSubTeCfilter *subtecfilter);
 
 /**
+ * @brief Finalize internal SOC related data structures.
+ *
+ * @return true on success.
+ */
+bool subtecfilter_soc_finalize(GstSubTeCfilter *subtecfilter);
+
+/**
  * @brief Configures to receive data (PES) related to PID channel handle
  *        saved in subtecfilter class.
  */
@@ -176,7 +183,7 @@ void subtecfilter_soc_pes_data_stop(GstSubTeCfilter *subtecfilter, guint  id);
  * @brief Handles data received via upstream plugin.
  * @return GST_FLOW_OK is always returned in order to not distract the whole pipeline.
  */
-GstFlowReturn subtecfilter_soc_pes_data_handle(GstSubTeCfilter *subtecfilter, gint64 stc, gint64 timestamp);
+GstFlowReturn subtecfilter_soc_pes_data_handle(GstSubTeCfilter *subtecfilter, gint64 stc, gint64 timestamp, GstBuffer * buf);
 
 /**
  * @brief This routine is called during SUBTECFILTER unlinking action.

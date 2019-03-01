@@ -54,11 +54,16 @@ void subtecfilter_soc_pes_data_stop(GstSubTeCfilter *subtecfilter, guint id)
  *        then pushed to the subtecfilter's source pad.
  *        NOTICE: GST_FLOW_OK is always returned in order to not distract the whole pipeline.
  */
-GstFlowReturn subtecfilter_soc_pes_data_handle(GstSubTeCfilter *subtecfilter, gint64 stc, gint64 timestamp)
+GstFlowReturn subtecfilter_soc_pes_data_handle(GstSubTeCfilter *subtecfilter, gint64 stc, gint64 timestamp, GstBuffer * buf)
 {
   return GST_FLOW_OK;
 }
 
+bool subtecfilter_soc_finalize(GstSubTeCfilter *subtecfilter)
+{
+  NxClient_Uninit();
+  return true;
+}
 
 /**
  * @brief This routine is called during SUBTECFILTER unlinking action.

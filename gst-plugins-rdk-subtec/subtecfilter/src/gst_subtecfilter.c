@@ -833,7 +833,8 @@ static void gst_subtecfilter_finalize (GObject *object)
   sem_destroy(&filter->push_empty_sem);
   
   g_mutex_clear(&filter->subtecfilter_mutex);
-  NxClient_Uninit();
+
+  subtecfilter_soc_finalize(filter);
   GST_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
@@ -1124,6 +1125,7 @@ static gboolean gst_subtecfilter_sink_event (GstPad * pad, GstObject * parent, G
 static GstFlowReturn gst_subtecfilter_sink_chain (GstPad * pad, GstObject * parent, GstBuffer * buf)
 {
   GstSubTeCfilter *filter = GST_SUBTECFILTER (parent);
+  GstFlowReturn result = GST_FLOW_OK;
   gint64 stc;
   gint64 timestamp;
 
@@ -1134,8 +1136,9 @@ static GstFlowReturn gst_subtecfilter_sink_chain (GstPad * pad, GstObject * pare
     stc = -1;
     timestamp = -1;
   }
+  result = subtecfilter_soc_pes_data_handle(filter, stc, timestamp, buf);
   gst_buffer_unref(buf);
-  return subtecfilter_soc_pes_data_handle(filter, stc, timestamp);
+  return result;
 }
 
 /**
