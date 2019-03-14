@@ -61,7 +61,6 @@ GstFlowReturn subtecfilter_soc_pes_data_handle(GstSubTeCfilter *subtecfilter, gi
 
 bool subtecfilter_soc_finalize(GstSubTeCfilter *subtecfilter)
 {
-  NxClient_Uninit();
   return true;
 }
 
