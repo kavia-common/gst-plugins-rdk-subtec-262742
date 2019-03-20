@@ -27,6 +27,12 @@ AM_LDFLAGS = $(GST_LIBS) $(GSTBASE_LIBS)
 
 plugin_LTLIBRARIES = libsubtecfilter.la
 
-libsubtecfilter_la_SOURCES = gst_subtecfilter.c gst_subtecfilter_soc.c
+if SOC_RPI
+    FILTER_SOC_IMPL = gst_subtecfilter_soc_rpi.c
+else
+    FILTER_SOC_IMPL = gst_subtecfilter_soc.c
+endif
+
+libsubtecfilter_la_SOURCES = gst_subtecfilter.c ${FILTER_SOC_IMPL}
 libsubtecfilter_la_LDFLAGS = $(AM_LDFLAGS)
 libsubtecfilter_la_LDFLAGS += -module -avoid-version

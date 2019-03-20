@@ -84,6 +84,18 @@ AC_ARG_ENABLE([subtecsink],
               ],
               [PLUGIN_SRC="$PLUGIN_SRC subtecsink/src"])
 
+AC_ARG_ENABLE([soc-rpi],
+              AS_HELP_STRING([--enable-soc-rpi],[enable rpi soc)]),
+              [
+                case "${enableval}" in
+                 yes) SOC_RPI=true;;
+                 no)  SOC_RPI=false;;
+                 *) AC_MSG_ERROR([bad value ${enableval} for --enable-soc-rpi]) ;;
+                esac
+              ],
+              [SOC_RPI=false])
+AM_CONDITIONAL([SOC_RPI], [test x$SOC_RPI = xtrue])
+
 dnl GStreamer version. Use 0.10 by default
 AC_ARG_ENABLE(gstreamer1,
               AS_HELP_STRING([--enable-gstreamer1],
@@ -120,6 +132,7 @@ PKG_CHECK_MODULES([CURL], [libcurl >= 7.19.6])
 AC_SUBST(PLUGIN_SRC)
 AC_SUBST(plugindir)
 AC_SUBST(GST_MAJORMINOR)
+AC_SUBST(SOC_RPI)
 
 AC_CONFIG_FILES([Makefile
                  subtecfilter/src/Makefile
