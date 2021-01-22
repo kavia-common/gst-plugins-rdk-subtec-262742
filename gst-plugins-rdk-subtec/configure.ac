@@ -25,7 +25,7 @@
 
 AC_INIT([GStreamer RDK SubTeC filters],[1.1.0],[ptrekels.contractor@libertyglobal.com],[gst-plugins-rdk-subtec])
 AM_CONFIG_HEADER(cfg/config.h)
-AC_CONFIG_MACRO_DIR([cfg])
+AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_AUX_DIR([cfg])
 AM_INIT_AUTOMAKE([foreign no-dist-gzip dist-bzip2 1.9])
 LT_INIT
