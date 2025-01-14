@@ -1,27 +1,22 @@
-##############################################################################
-# Copyright © 2018 Liberty Global B.V. and its Licensors.
-# All rights reserved.
-# Licensed by RDK Management, LLC under the terms of the RDK license.
-# ============================================================================
-# Liberty Global B.V. CONFIDENTIAL AND PROPRIETARY
-# ============================================================================
-# This file (and its contents) are the intellectual property of Liberty Global B.V.
-# It may not be used, copied, distributed or otherwise disclosed in whole or in
-# part without the express written permission of Liberty Global B.V.
-# The RDK License agreement constitutes express written consent by Liberty Global.
-# ============================================================================
-# This software is the confidential and proprietary information of Liberty Global B.V.
-# ("Confidential Information"). You shall not disclose this source code or
-# such Confidential Information and shall use it only in accordance with the
-# terms of the license agreement you entered into.
-#
-# LIBERTY GLOBAL B.V. MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE
-# SUITABILITY OF THE SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT
-# LIMITED TO THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-# PARTICULAR PURPOSE, OR NON-INFRINGEMENT. LIBERTY GLOBAL B.V. SHALL NOT BE LIABLE FOR
-# ANY DAMAGES SUFFERED BY LICENSEE NOR SHALL THEY BE RESPONSIBLE AS A RESULT
-# OF USING, MODIFYING OR DISTRIBUTING THIS SOFTWARE OR ITS DERIVATIVES.
-##############################################################################
+##
+##
+## Copyright (C) 2023 Liberty Global Service B.V.
+##
+## This library is free software; you can redistribute it and/or
+## modify it under the terms of the GNU Lesser General Public
+## License as published by the Free Software Foundation;
+## version 2.1 of the License.
+##
+## This library is distributed in the hope that it will be useful,
+## but WITHOUT ANY WARRANTY; without even the implied warranty of
+## MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+## Lesser General Public License for more details.
+##
+## You should have received a copy of the GNU Lesser General Public
+## License along with this library; if not, write to the Free Software
+## Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+##
+##
 TARGET_PLUGIN_NAME = libsubtecfilter
 TARGET_LA_NAME     = ${TARGET_PLUGIN_NAME}.la
 TARGET_SO_NAME     = ${TARGET_PLUGIN_NAME}.so
